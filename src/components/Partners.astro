@@ -1,0 +1,4 @@
+<section class="soft"><div class="wrap rise"><h2>Our shipping partners</h2><div class="logos">
+  {[['dhl', 'DHL'], ['fedex', 'FedEx'], ['ups', 'UPS'], ['aramex', 'Aramex'], ['shree-maruti', 'Shree Maruti']].map(([f, name]) =>
+    <div class="card"><img src={`/partners/${f}.png`} alt={name} data-name={name} onerror="this.replaceWith(this.dataset.name)" /></div>)}
+</div></div></section>

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Enquiry from '../components/Enquiry.astro';
+import { branches, full } from '../data/site.js';
+---
+<Base title="Enquire" description="Send your courier or cargo enquiry to Perfect Logistics on WhatsApp.">
+  <PageHero title="Send an enquiry" text="Fill in the form, then press send in WhatsApp." />
+  <section class="soft"><div class="wrap"><Enquiry /></div></section>
+  <section><div class="wrap grid rise">{branches.map((b) => <div class="card"><i class="fa-solid fa-location-dot ico"></i><h3>{b.name}</h3><p>{full(b)}</p></div>)}</div></section>
+</Base>

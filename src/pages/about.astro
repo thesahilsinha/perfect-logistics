@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Stats from '../components/Stats.astro';
+import Partners from '../components/Partners.astro';
+---
+<Base title="About us" description="Perfect Logistics has 20 years in courier and cargo and has shipped more than 10,000 parcels.">
+  <PageHero title="20 years of moving parcels" text="Courier and cargo from Chinchwad, Pune and Chhatrapati Sambhajinagar." img="port" />
+  <section><div class="wrap two rise">
+    <div><h2>Who we are</h2><p>Perfect Logistics has been in business for 20 years and has shipped more than 10,000 parcels.</p><p>We send documents, parcels and cargo abroad through DHL, FedEx, UPS and Aramex, and deliver within India with Shree Maruti. We also pack your items at your doorstep for free.</p><a class="btn" href="/contact">Talk to us</a></div>
+    <img class="photo" src="/images/warehouse.jpg" alt="Cartons stored on warehouse shelves" />
+  </div></section>
+  <Stats /><Partners />
+</Base>

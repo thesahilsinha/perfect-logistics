@@ -1,0 +1,7 @@
+<svg class="routes" viewBox="0 -30 520 430" role="img" aria-label="Shipping routes from India to the world">
+      {[['USA', 55, 110], ['Canada', 130, 40], ['UK', 235, 75], ['Germany', 350, 45], ['UAE', 90, 260], ['Africa', 170, 350], ['Australia', 450, 340]].map(([n, x, y], i) => {
+        const d = `M330 220 Q${(330 + +x) / 2} ${Math.min(220, +y) - 70} ${x} ${y}`;
+        return <g><path d={d} /><circle r="5" fill="white"><animateMotion dur={`${3 + (i % 3)}s`} repeatCount="indefinite" path={d} /></circle><circle cx={x} cy={y} r="7" fill="white" /><text x={x} y={+y + 28}>{n}</text></g>;
+      })}
+      <circle cx="330" cy="220" r="16" fill="#e5262f" stroke="white" stroke-width="4" /><text x="330" y="258">India</text>
+    </svg>

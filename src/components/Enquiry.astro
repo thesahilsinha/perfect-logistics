@@ -1,0 +1,23 @@
+---
+import { WA, branches } from '../data/site.js';
+const { branch = '' } = Astro.props;
+---
+<form id="enquiry" data-wa={WA}>
+  <label>Your name<input name="Name" required autocomplete="name" /></label>
+  <label>Mobile number<input name="Mobile" type="tel" required pattern="[0-9+ ]{10,15}" autocomplete="tel" /></label>
+  <label>Service<select name="Service"><option>International courier</option><option>International cargo</option><option>Domestic (Shree Maruti)</option></select></label>
+  <label>Destination country or city<input name="Destination" required /></label>
+  <label>Approx. weight in kg<input name="Weight (kg)" type="number" min="0.1" step="0.1" /></label>
+  <label>Branch<select name="Branch">{branches.map((b) => <option selected={b.slug === branch}>{b.name}</option>)}</select></label>
+  <label class="full">What are you sending? Add a pickup address if you need packing at home.<textarea name="Details" rows="4"></textarea></label>
+  <button class="btn full" type="submit">Send enquiry on WhatsApp</button>
+</form>
+<script>
+  const form = document.getElementById('enquiry') as HTMLFormElement;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const lines = [...new FormData(form)].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
+    const text = encodeURIComponent(['New shipping enquiry', ...lines].join('\n'));
+    window.location.href = `https://wa.me/${form.dataset.wa}?text=${text}`;
+  });
+</script>

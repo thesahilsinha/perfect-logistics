@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Partners from '../components/Partners.astro';
+const list = [
+  ['plane', 'air', 'International courier', 'Documents and parcels to the USA, UK, Canada, Australia, Germany, the UAE and more.'],
+  ['ship', 'port', 'International cargo', 'Heavier and commercial shipments, including to Europe and Africa.'],
+  ['truck-fast', 'truck', 'Domestic courier', 'Delivery across India through our Shree Maruti tie-up.'],
+  ['box-open', 'warehouse', 'Free doorstep packing', 'We come to you, pack your items and collect them.'],
+];
+---
+<Base title="Services" description="International courier, international cargo, domestic delivery and free doorstep packing.">
+  <PageHero title="Services" text="One desk for parcels going next door or across the world." />
+  {list.map(([icon, img, h, d], i) => <section class={i % 2 ? 'soft' : ''}><div class:list={['wrap', 'two', 'rise', { flip: i % 2 }]}>
+    <div><i class={`fa-solid fa-${icon} ico`}></i><h2>{h}</h2><p>{d}</p><a class="btn" href="/contact">Ask for a quote</a></div>
+    <img class="photo" src={`/images/${img}.jpg`} alt={h} loading="lazy" />
+  </div></section>)}
+  <Partners />
+</Base>

@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Routes from '../components/Routes.astro';
+import Stats from '../components/Stats.astro';
+import Partners from '../components/Partners.astro';
+import { WA, countries, partners, branches, full } from '../data/site.js';
+import { reviews } from '../data/reviews.js';
+const services = [
+  ['International courier', 'Documents and parcels sent abroad.', 'air'],
+  ['International cargo', 'Heavy and commercial shipments.', 'port'],
+  ['Domestic courier', 'Across India with Shree Maruti.', 'truck'],
+  ['Doorstep packing', 'Free packing at your address.', 'warehouse'],
+];
+const faqs = [
+  ['Is doorstep packing really free?', 'Yes. Send us your address on WhatsApp to arrange a visit.'],
+  ['How is the price worked out?', 'By destination, contents and weight. Large light boxes are charged on volumetric weight.'],
+  ['What cannot be sent?', 'Dangerous, illegal and restricted goods. Rules differ by country, so tell us the contents before booking.'],
+  ['Who pays customs duty?', 'The sender or receiver, unless agreed otherwise in writing.'],
+];
+---
+<Base title="International courier and cargo, Pune and Sambhajinagar" description="Courier and cargo to USA, UK, Australia, Germany, UAE, Canada, Europe and Africa. Free doorstep packing.">
+  <div class="hero"><div class="wrap two">
+    <div><h1>Your parcel, <em>anywhere</em> in the world</h1>
+      <p>International courier and cargo from Pune and Chhatrapati Sambhajinagar, with free packing at your doorstep.</p>
+      <a class="btn" href="/contact">Book a pickup</a><a class="btn ghost" href="#services">Our services</a></div>
+    <Routes />
+  </div></div>
+  <div class="wrap"><form class="quick" action={`https://wa.me/${WA}`} id="quick">
+      <label>Destination<select id="to">{countries.map(([c]) => <option>{c}</option>)}</select></label>
+      <label>Weight in kg<input id="kg" type="number" min="0.1" step="0.1" required /></label>
+      <input type="hidden" name="text" id="msg" />
+      <button class="btn">Get rate on WhatsApp</button>
+  </form>
+  </div>
+  <Stats />
+  <Partners />
+  <section id="services"><div class="wrap rise"><h2>What we ship for you</h2><div class="bento">
+    {services.map(([h, d, i]) => <a class="tile" href="/services"><img src={`/images/${i}.jpg`} alt="" loading="lazy" onerror="this.remove()" /><div><i class={`fa-solid fa-${{air:'plane',port:'ship',truck:'truck-fast',warehouse:'box-open'}[i]} ico`}></i><h3>{h}</h3><p>{d}</p></div></a>)}
+  </div></div></section>
+    <section class="soft"><div class="wrap rise"><h2>Popular destinations</h2><div class="grid">
+    {countries.map(([c, d], i) => <a class="card" href="/contact" style="text-decoration:none;color:inherit">{i < 7 ? <img class="flag" src={`/images/flags/${['us','gb','au','de','ae','ca','eu'][i]}.png`} alt="" /> : <i class="fa-solid fa-earth-africa ico"></i>}<h3>{c}</h3><p>{d}</p></a>)}
+  </div></div></section>
+  <section><div class="wrap rise"><h2>Four steps, door to door</h2><div class="grid">
+    {[['Message us', 'Share destination, weight and contents.'], ['We pack', 'Free packing and collection at your address.'], ['We ship', 'Booked with the carrier that suits your parcel.'], ['You track', 'Follow it with your tracking number.']].map(([h, d], i) => <div class="card"><i class={`fa-solid fa-${['comments','box-open','plane-departure','location-dot'][i]} ico`}></i><h3>{h}</h3><p>{d}</p></div>)}
+  </div></div></section>
+  <section class="soft"><div class="wrap rise"><h2>Customer reviews</h2><div class="grid">
+    {reviews.length ? reviews.map((r) => <blockquote class="card"><p>{r.text}</p><p><strong>{r.name}</strong>, {r.city}</p></blockquote>)
+      : branches.map((b) => <div class="card"><h3>{b.name}</h3><p>Shipped with this branch? Tell others how it went.</p><a class="btn" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Perfect Logistics, ' + full(b))}`}>Review us on Google</a></div>)}
+  </div></div></section>
+  <section><div class="wrap two rise"><div><h2>Common questions</h2><img class="photo" src="/images/warehouse.jpg" alt="Packed cartons in a warehouse" loading="lazy" /></div><div>{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+  <section class="cta"><div class="wrap"><h2>Ready to send something abroad?</h2><p>Tell us what and where. We will take care of the packing.</p><a class="btn" href="/contact">Send an enquiry</a></div></section>
+</Base>
+<script>
+  document.getElementById('quick')!.addEventListener('submit', () => {
+    const v = (id: string) => (document.getElementById(id) as HTMLInputElement).value;
+    (document.getElementById('msg') as HTMLInputElement).value = `Rate enquiry: ${v('kg')} kg to ${v('to')}`;
+  });
+</script>

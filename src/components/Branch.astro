@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import Enquiry from './Enquiry.astro';
+import { branches, full, PHONE } from '../data/site.js';
+const b = branches.find((x) => x.slug === Astro.props.slug);
+const q = encodeURIComponent(`Perfect Logistics, ${full(b)}`);
+const ld = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'Perfect Logistics', telephone: PHONE,
+  address: { '@type': 'PostalAddress', streetAddress: b.street, addressLocality: b.city, postalCode: b.pin, addressRegion: 'Maharashtra', addressCountry: 'IN' } };
+---
+<Base title={`International courier in ${b.name}`} description={`International courier and cargo from ${b.name}. Free doorstep packing. ${full(b)}.`}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <PageHero title={`Courier and cargo in ${b.name}`} text="International courier, cargo and free doorstep packing." img="warehouse" />
+  <section><div class="wrap two">
+    <div class="card"><i class="fa-solid fa-location-dot ico"></i><h3>Visit us</h3><p>{full(b)}</p><p><i class="fa-brands fa-whatsapp"></i> {PHONE}</p>
+      <a class="btn" href={`https://www.google.com/maps/search/?api=1&query=${q}`} target="_blank" rel="noopener">Get directions</a></div>
+    <iframe class="photo" title={`Map of ${b.name} branch`} src={`https://maps.google.com/maps?q=${q}&output=embed`} loading="lazy"></iframe>
+  </div></section>
+  <section class="soft"><div class="wrap"><h2>Enquire with this branch</h2><Enquiry branch={b.slug} /></div></section>
+</Base>
