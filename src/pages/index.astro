@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Routes from '../components/Routes.astro';
 import Stats from '../components/Stats.astro';
 import Partners from '../components/Partners.astro';
+import Domestic from '../components/Domestic.astro';
 import { WA, countries, partners, branches, full } from '../data/site.js';
 import { reviews } from '../data/reviews.js';
 const services = [
@@ -26,7 +27,7 @@ const faqs = [
     <Routes />
   </div></div>
   <div class="wrap"><form class="quick" action={`https://wa.me/${WA}`} id="quick">
-      <label>Destination<select id="to">{countries.map(([c]) => <option>{c}</option>)}</select></label>
+      <label>Destination<select id="to">{countries.map(([c]) => <option>{c}</option>)}<option>Within India (domestic)</option></select></label>
       <label>Weight in kg<input id="kg" type="number" min="0.1" step="0.1" required /></label>
       <input type="hidden" name="text" id="msg" />
       <button class="btn">Get rate on WhatsApp</button>
@@ -34,6 +35,7 @@ const faqs = [
   </div>
   <Stats />
   <Partners />
+  <Domestic />
   <section id="services"><div class="wrap rise"><h2>What we ship for you</h2><div class="bento">
     {services.map(([h, d, i]) => <a class="tile" href="/services"><img src={`/images/${i}.jpg`} alt="" loading="lazy" onerror="this.remove()" /><div><i class={`fa-solid fa-${{air:'plane',port:'ship',truck:'truck-fast',warehouse:'box-open'}[i]} ico`}></i><h3>{h}</h3><p>{d}</p></div></a>)}
   </div></div></section>

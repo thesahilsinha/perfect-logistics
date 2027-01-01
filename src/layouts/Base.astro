@@ -30,7 +30,7 @@ const links = [['/', 'Home'], ['/about', 'About'], ['/services', 'Services'], ..
     <div><h3>Perfect Logistics</h3><p>International courier and cargo from Pune and Chhatrapati Sambhajinagar.</p><p>WhatsApp: <a href={`https://wa.me/${WA}`}>{PHONE}</a></p></div>
     <div><h3>Company</h3>{links.map(([h, x]) => <a href={h}>{x}</a>)}<a href="/privacy-policy">Privacy policy</a><a href="/terms">Terms and conditions</a></div>
     {branches.map((b) => <div><h3>{b.name}</h3><p>{full(b)}</p></div>)}
-  </div><p class="wrap copy">&copy; {new Date().getFullYear()} Perfect Logistics. Carrier names belong to their owners.</p></footer>
+  </div><p class="wrap copy">&copy; {new Date().getFullYear()} Perfect Logistics. Carrier names belong to their owners.</p><p class="wrap" style="font-size:.7rem;opacity:.6;margin-top:6px">Built by Nyx Labs</p></footer>
   <a class="wa" href={`https://wa.me/${WA}?text=${encodeURIComponent('Hello Perfect Logistics, I have a shipping enquiry.')}`} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
   <div class="cookie" id="cookie" hidden>
     We do not run advertising or analytics cookies. Embedded maps and fonts come from Google, which may collect data. <a href="/privacy-policy">Read our privacy policy</a>.
